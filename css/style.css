@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "KG Perfect Penmanship";
+  src: url("fonts/KGPerfectPenmanship.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --cream: #e9e9c3;
   --cream-light: #f3f0d7;
@@ -144,6 +152,7 @@ a {
   text-decoration: none;
   text-transform: uppercase;
   transition: background .2s ease, transform .2s ease;
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
 }
 
 .button i {
@@ -206,11 +215,11 @@ p {
   max-width: 700px;
   margin-bottom: 12px;
   color: #e9e9c3;
-  font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: clamp(2.5rem, 3.7vw, 3.55rem);
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
+  font-size: 52px;
   font-weight: 400;
   letter-spacing: -.035em;
-  line-height: 1;
+  line-height: 1.15;
   text-transform: uppercase;
 }
 
@@ -225,6 +234,7 @@ p {
 .hero-copy .button {
   min-height: 40px;
   padding: 10px 20px;
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
 }
 
 .section-pad {
@@ -385,6 +395,7 @@ p {
   font-size: 1.3rem;
   font-weight: 750;
   line-height: 1.1;
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
 }
 
 .service-card p,
@@ -424,6 +435,7 @@ p {
   text-decoration: none;
   text-transform: uppercase;
   transition: background .2s ease, transform .2s ease;
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
 }
 
 .service-link i {
@@ -460,6 +472,7 @@ p {
   text-decoration: none;
   text-transform: uppercase;
   transition: background .2s ease, transform .2s ease;
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
 }
 
 .service-link-green i {
@@ -816,9 +829,10 @@ p {
   margin-bottom: 16px;
   color: var(--olive);
   font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.1;
   text-transform: uppercase;
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
 }
 
 .about-copy p {
@@ -941,6 +955,7 @@ p {
 .button-light {
   background: #b85c3a;
   color: #e9e9c3;
+  font-family: "KG Perfect Penmanship", "Awesome Lathusca", Georgia, serif;
 }
 
 .button-light:hover,
@@ -1530,7 +1545,7 @@ p {
 .wpp-float {
   position: fixed;
   bottom: 20px;
-  left: 20px;
+  right: 20px;
   background: #25D366;
   color: white;
   width: 50px;
