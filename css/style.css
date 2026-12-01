@@ -188,6 +188,10 @@ a {
   max-width: 710px;
 }
 
+.hero-feature-image {
+  display: none;
+}
+
 .eyebrow {
   display: block;
   margin-bottom: 13px;
@@ -1077,11 +1081,13 @@ p {
   min-height: 2000px; /* Aumenta este valor hasta que aparezcan completas las ondas de abajo */
   background-color: transparent; /* Evita que un fondo verde tape el recorte de las ondas */
   background-image: url("../img/a_yamila_ck_presencia_digital_para_negocios_gastronomia_hoteleria_uruguay.png");
-  background-position: center bottom;
+  background-position: center top;
   background-size: 100% auto;
   background-repeat: no-repeat;
   padding-bottom: 70px; /* Da aire debajo del botón para que se luzca el borde ondulado */
 }
+
+
   .hero-copy .hero-eyebrow {
     color: #e9e9c3;;
   }
@@ -1101,7 +1107,6 @@ p {
 @media (max-width: 767.98px) {
   .site-hero {
     min-height: 480px;
-    background-position: 58% center;
   }
 
   .site-nav {
@@ -1215,6 +1220,14 @@ p {
   .hero-copy .button {
     min-height: 42px;
     padding: 10px 18px;
+  }
+
+  .hero-feature-image {
+    display: block;
+    width: 180px;
+    max-width: 80%;
+    height: auto;
+    margin: 24px auto 0;
   }
 
   .section-pad {
