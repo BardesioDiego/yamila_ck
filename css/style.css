@@ -334,9 +334,7 @@
   box-shadow: 0 16px 24px rgba(37, 45, 22, .28);
 }
 
-.service-card:nth-child(2) {
-  background: var(--orange);
-}
+
 
 .service-card img {
   display: block;
@@ -393,7 +391,8 @@
   align-self: center;
   padding: 10px 20px;
   border-radius: 999px;
-  background: var(--orange);
+  background:#b85c3a;
+;
   color: #fff5d8;
   font-size: .76rem;
   font-weight: 750;
@@ -429,7 +428,7 @@
   align-self: center;
   padding: 10px 20px;
   border-radius: 999px;
-  background: #31401a;
+  background: #b85c3a;
   color: #fff5d8;
   font-size: .76rem;
   font-weight: 750;
@@ -450,7 +449,7 @@
 .service-link-green:hover,
 .service-link-green:focus-visible {
   transform: translateY(-2px);
-  background: #243013;
+  background: var(--orange-dark);
   color: #fff5d8;
 }
 
@@ -1439,6 +1438,29 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* Formato vertical tipo historia (9:16) solo para Contenido y Reels dentro de la grilla normal */
+.gallery-grid .gallery-item[data-category="contenido"],
+.gallery-grid .gallery-item[data-category="reels"] {
+  aspect-ratio: 9 / 16;
+  height: auto;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Asegurar que la imagen o miniatura llene toda la altura sin deformarse */
+.gallery-grid .gallery-item[data-category="contenido"] img,
+.gallery-grid .gallery-item[data-category="reels"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-grid:has(.gallery-item[data-category="contenido"]:not(.is-hidden)),
+.gallery-grid:has(.gallery-item[data-category="reels"]:not(.is-hidden)) {
+  grid-auto-rows: auto;
+}
 
     .wpp-float {
   position: fixed;
