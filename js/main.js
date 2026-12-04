@@ -46,6 +46,18 @@ function initGalleryFilters() {
     }));
   };
 
+  const applyCategoryFilter = (category) => {
+    filterButtons.forEach((button) => {
+      const isActive = button.getAttribute('data-filter') === category;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-selected', String(isActive));
+    });
+
+    galleryItems.forEach((item) => {
+      item.classList.toggle('is-hidden', item.dataset.category !== category);
+    });
+  };
+
   filterButtons.forEach((button) => {
     const selectedCategory = button.getAttribute('data-filter');
     const preloadImages = () => {
@@ -60,20 +72,7 @@ function initGalleryFilters() {
       await preloadCategoryImages(selectedCategory);
       if (request !== selectionRequest) return;
 
-      // Actualizar botón activo y accesibilidad
-      filterButtons.forEach((btn) => {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-selected', 'false');
-      });
-
-      button.classList.add('active');
-      button.setAttribute('aria-selected', 'true');
-
-      // Filtrar elementos de la galería
-      galleryItems.forEach((item) => {
-        const matches = item.getAttribute('data-category') === selectedCategory;
-        item.classList.toggle('is-hidden', !matches);
-      });
+      applyCategoryFilter(selectedCategory);
 
       // Recalcular posiciones de AOS al cambiar la altura de la sección
       if (typeof AOS !== 'undefined') {
@@ -81,6 +80,16 @@ function initGalleryFilters() {
       }
     });
   });
+
+  const activeButton =
+    Array.from(filterButtons).find((button) => button.classList.contains('active')) || filterButtons[0];
+  const activeCategory = activeButton.getAttribute('data-filter');
+  if (activeCategory) {
+    applyCategoryFilter(activeCategory);
+    if (typeof AOS !== 'undefined') {
+      AOS.refresh();
+    }
+  }
 }
 
 /**
