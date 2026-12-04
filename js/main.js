@@ -103,3 +103,16 @@ function initSmoothScroll() {
   });
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("clientsTrack");
+  if (!track) return;
+
+  // Clonamos los logos originales para lograr el efecto infinito continuo en móvil
+  const logos = Array.from(track.children);
+  logos.forEach((logo) => {
+    const clone = logo.cloneNode(true);
+    clone.classList.add("is-clone");
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
+  });
+});
